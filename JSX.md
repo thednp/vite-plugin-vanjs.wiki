@@ -12,7 +12,7 @@ JSX transformation is a way to streamline your workflow and has its own advantag
 }
 ```
 
-### Basic Example**
+### Basic Example
 ```tsx
 // App.tsx
 import van from 'vanjs-core';
