@@ -5,7 +5,7 @@ The **vite-plugin-vanjs** plugin enhances VanJS's hydration capabilities. As exp
 
 ### How Hydration Works
 
-VanJS [hydrate](https://vanjs.org/ssr#hydration) usually targets a single server-rendered HTMLElement and replaces it with a client side rendered one. You are expected to know before hand which elements have events or state attached and create a special function to be executed on load. For a complex application this isn't very practical, but can be workable hydrating the entire app at the cost of some layout shifts.
+VanJS [hydrate](https://vanjs.org/ssr#hydration) usually targets a single server-rendered HTMLElement and replaces it with a client side rendered one. You are expected to know before hand which elements have events or state attached and then you need to create a special function to be executed on load. For a complex application this isn't very practical, or a great DX, but can be workable hydrating the entire app at the cost of some layout shifts.
 
 To solve this issue, our plugin will break hydration in two distinct processes:
 
