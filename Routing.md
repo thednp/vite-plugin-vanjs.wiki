@@ -153,7 +153,7 @@ The `routerState` is an object with a `van.state` instance for each of its main 
 
 This state is internally used by the router outlet, the route preloaders and other utilities like [navigate](#navigate) and soon to come "redirect".
 
-Access parameters in your page components and their preloaders:
+Access parameters in your page components and its preloaders:
 ```ts
 // src/routes/blog/[id].ts
 import van from "vanjs-core";
