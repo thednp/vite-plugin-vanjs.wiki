@@ -9,7 +9,7 @@ VanJS [hydrate](https://vanjs.org/ssr#hydration) usually targets a single server
 
 To solve this issue, our plugin will break hydration in two distinct processes:
 
-1. **Initial Hydration**
+#### Initial Hydration
 
 Let's look at how hydration works with a practical example. Consider this server-rendered HTML:
 
@@ -58,7 +58,7 @@ After hydration, the HTML becomes:
   - The state of metadata tags is also initialized in this phase. This is to make sure that subsequent updates don't produce duplicate tags or other inconsistencies.
 
 
-2. **Subsequent Updates**
+#### Subsequent Updates
 After navigating to `/about` for instance, the HTML becomes:
 ```html
 <!-- Hydration Target is now fully refreshed -->
@@ -118,22 +118,40 @@ function Button() {
     "Click me"
   )
 }
+```
 
+
+In the following case you are expected to add the `data-hk` attribute yourself:
+```ts
 // Manual data-hk for pure DOM events
 function PureButton() {
-  const { button } = van.tags
-  return button({ 
+  const button = van.tags.button({ 
     "data-hk": "",  // manual attribute for DOM events
-    onclick: (e) => e.target.addEventListener("click", () => console.log("click")) 
-  }, "Click me")
+  }, "Click me");
+
+  // this should happen on first hydration only
+  // to prevent re-adding the same event listener multiple times
+  if (typeof window !== "undefined") {
+    button.addEventListener("click", () => console.log("click"));
+  }
+
+  return button;
 }
 ```
 
-**Key implementation details**:
-* Proxies wrap both `mini-van` (server) and `vanjs-core` (client) objects
+Both `Button()` and `PureButton()` components produces the same markup:
+
+```html
+<button data-hk>Click me</button>
+```
+
+
+### Key implementation details
+* Proxies wrap both `mini-van-plate` (server) and `vanjs-core` (client) objects
 * The `data-hk` attribute is automatically added to elements with:
-  - Event handlers (`onclick`, etc.)
+  - Event handlers (`onclick`, `onmouseenter`, etc.)
   - State bindings
   - Context dependencies
 * Manual `data-hk` is needed only for pure DOM event listeners
 * Simple attribute-based hydration instead of complex keys
+* Generally is not a good idea to use events or state attached to hydration targets
