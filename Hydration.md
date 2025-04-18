@@ -84,7 +84,7 @@ After navigating to `/about` for instance, the HTML becomes:
   - New meta tags from new pages override the existing ones effortlessly.
 
 
-### Special Head Handling
+#### Special Head Handling
 
 The hydration process includes special handling for `<head>` elements:
 
@@ -98,7 +98,7 @@ The hydration process includes special handling for `<head>` elements:
   - Maintains document metadata without disrupting styles
 
 
-### Async Content
+#### Async Content
 
 The hydration system supports Promise-based content. More details soon.
 
@@ -146,7 +146,7 @@ Both `Button()` and `PureButton()` components produces the same markup:
 ```
 
 
-### Key implementation details
+#### Key Implementation Details
 * Proxies wrap both `mini-van-plate` (server) and `vanjs-core` (client) objects
 * The `data-hk` attribute is automatically added to elements with:
   - Event handlers (`onclick`, `onmouseenter`, etc.)
