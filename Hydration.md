@@ -152,6 +152,6 @@ Both `Button()` and `PureButton()` components produces the same markup:
   - Event handlers (`onclick`, `onmouseenter`, etc.)
   - State bindings
   - Context dependencies
-* Manual `data-hk` is needed only for pure DOM event listeners
+* Hydration can be enforced by adding the `data-hk` attribute where needed
 * Simple attribute-based hydration instead of complex keys
 * Generally is not a good idea to use events or state attached to hydration targets
