@@ -7,20 +7,81 @@ The **vite-plugin-vanjs** plugin enhances VanJS's hydration capabilities. As exp
 
 VanJS [hydrate](https://vanjs.org/ssr#hydration) usually targets a single server-rendered HTMLElement and replaces it with a client side rendered one. You are expected to know before hand which elements have events or state attached and create a special function to be executed on hydration. For a complex application this isn't very practical, but can be workable hydrating the entire app at the cost of some layout shifts.
 
-To solve this issue, our plugin will break hydration in two distinct phases:
+To solve this issue, our plugin will break hydration in two distinct processes:
 
 1. **Initial Hydration**
-   - During the first page load, a server-rendered target is "hydrated" with event listeners and reactive bindings.
-   - A hydration target is now root element like `document.body` or `<div id="app" />` instead of a particular button or form.
-   - Interactive elements use a special `data-hk` attribute to signal their need for state, context or events.
-   - The `data-h` attribute is used to track hydrated targets, after the initial hydration, all targets get this attribute.
-   - A diffing algorithm matches the client-side virtual DOM with server-rendered DOM. The server-rendered target is compared with the client-rendered counterpart to identify DOM trees that need to be updated. This is to make sure we capture not only small pieces of state or events, but also any relevant application context.
-   - Metadata tags state is initialized in this phase. This is to make sure that subsequent updates don't produce duplicate tags or other inconsistencies.
+
+Let's look at how hydration works with a practical example. Consider this server-rendered HTML:
+
+```html
+<!-- Hydration Target -->
+<div id="app">
+  <!-- DOM Tree 1: Static Content -->
+  <div class="content">
+    <h1>Welcome</h1>
+    <p>This is static content</p>
+  </div>
+  <!-- DOM Tree 2: Interactive Application -->
+  <div class="interactive">
+    <div class="counter">
+      <button data-hk>Count: 0</button>
+    </div>
+  </div>
+</div>
+```
+
+After hydration, the HTML becomes:
+```html
+<!-- Hydration Target is now ready for subsequent updates -->
+<div id="app" data-h>
+  <!-- DOM Tree 1: Static Content - remains unchanged -->
+  <div class="content">
+    <h1>Welcome</h1>
+    <p>This is static content</p>
+  </div>
+
+  <!-- DOM Tree 2: Interactive Application - has been replaced -->
+  <div class="interactive">
+    <div class="counter">
+      <button data-hk>Count: 0</button>
+    </div>
+  </div>
+</div>
+```
+
+**Notes**:
+  - During the first page load, a server-rendered target is "hydrated" with event listeners and reactive bindings.
+  - A hydration target is now a root element like `<div id="app" />` instead of a particular button or form.
+  - Interactive elements use a special `data-hk` attribute to signal their need for state, context or events.
+  - The `data-h` attribute is used to track hydrated targets, after the initial hydration, all targets get this attribute.
+  - A diffing algorithm matches the client-side virtual DOM with server-rendered DOM. The server-rendered target is compared with the client-rendered counterpart to identify DOM trees that need to be updated. This is to make sure we capture not only small pieces of state or events, but also any relevant application context.
+  - The state of metadata tags is also initialized in this phase. This is to make sure that subsequent updates don't produce duplicate tags or other inconsistencies.
+
 
 2. **Subsequent Updates**
-   - After initial hydration, updates replace children directly with no diffing, basically what VanJS does its own way.
-   - The `data-h` attribute helps distinguish between initial and subsequent hydrations.
-   - New meta tags from new pages override the existing ones effortlessly.
+After navigating to `/about` for instance, the HTML becomes:
+```html
+<!-- Hydration Target is now fully refreshed -->
+<div id="app" data-h>
+  <!-- DOM Tree 1: Static Content -->
+  <div class="content">
+    <h1>About</h1>
+    <p>Our story..</p>
+  </div>
+
+  <!-- DOM Tree 2: Static Content -->
+  <div class="related">
+    <h2>More sources</h2>
+    <p>Source 1</p>
+    <p>Source 2</p>
+  </div>
+</div>
+```
+
+**Notes**:
+  - After initial hydration, updates replace children directly with no diffing, basically what VanJS does its own way.
+  - The `data-h` attribute helps distinguish between initial and subsequent hydrations.
+  - New meta tags from new pages override the existing ones effortlessly.
 
 
 ### Special Head Handling
@@ -28,13 +89,13 @@ To solve this issue, our plugin will break hydration in two distinct phases:
 The hydration process includes special handling for `<head>` elements:
 
 1. **Style/Link Tags**
-   - Preserves existing styles to prevent FOUC (Flash of Unstyled Content)
-   - Manages stylesheets loading with proper fallbacks
-   - Handles both `<style>` and `<link>` elements distinctly
+  - Preserves existing styles to prevent FOUC (Flash of Unstyled Content)
+  - Manages stylesheets loading with proper fallbacks
+  - Handles both `<style>` and `<link>` elements distinctly
 
 2. **Meta Tags**
-   - Non-style/link tags are processed separately
-   - Maintains document metadata without disrupting styles
+  - Non-style/link tags are processed separately
+  - Maintains document metadata without disrupting styles
 
 
 ### Async Content
