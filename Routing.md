@@ -142,7 +142,6 @@ function App() {
 // render the app
 van.add(document.getElementById("app"), App());
 ```
-**IMPORTANT** - using lazy components for the index route ("/") is not recommended. This is to prevent hydration waterfalls, especially for SSR apps.
 
 
 ### routerState
