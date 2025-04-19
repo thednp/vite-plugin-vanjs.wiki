@@ -1,5 +1,3 @@
-## Routing
-
 The **vite-plugin-vanjs** plugin provides file system routing, configurable route load and/or preload, code splitting and lazy loading, all via the exported `@vanjs/router` module. This functionality is still under development, but it manages to work with both Server Side Rendering (SSR - when using an appropriate starter template), as well as Client Side Rendering (CSR/SPA - your classic VanJS app), as we'll see in the examples below.
 
 
@@ -90,7 +88,7 @@ export const Page = () => {
 };
 ```
 Notes:
-* **important**: the router unwraps page content to help simplify the document structure; that is why we wrapped all elements in an array (`[]`) closure so the router outlet won't unwrap; if we didn't do that, the `<div class="flex h-screen">` would be removed from the markup and only its children will be rendered; 
+* **important**: the router [unwraps](#unwrap) page content to help simplify the document structure; that is why we wrapped all elements in an array (`[]`) closure so the router outlet won't unwrap; if we didn't do that, the `<div class="flex h-screen">` would be removed from the markup and only its children will be rendered; 
 * the page component must export **route** and **Page** when you need to set preloaders, otherwise you can export the component as *default*; this is to make sure the router renders what it expects, but also vite won't warn you about unusual exports during development, build or any other runtime;
 * vite might show a warning at build time, a warning that certain page doesn't have a `default` export, as we explained above, you can ignore that.
 
@@ -176,7 +174,7 @@ export const Page = () => {
 ```
 
 
-### Anchor
+## Anchor
 
 The `A()` is a VanJS component which extends the `van.tags.a` and enables client side routing. In other words, when using the `van.tags.a` instance, your app will work like a classic multi page app (MPA).  As a quick note, we call it "A" to be different from "Link" from [@vanjs/meta](/thednp/vite-plugin-vanjs/wiki/Metadata).
 
@@ -223,6 +221,60 @@ export function Page() {
 }
 ```
 When the "replace" option is `true`, it will clear the browser navigation history and is `false` by default.
+
+
+## unwrap
+
+The `unwrap()` utility is internally used to help in two main cases:
+
+1. **Match the hydration root** to easily invoke a `root.replaceChildren(...newChildren)` (root is a `<main />` element returned by the `Router()`).
+2. **Match the `van.add` or `van.hydrate`** expected attributes.
+
+Your page components may return various types of content structures, some return an `Array`, others return a HTMLElement. The `unwrap` utility makes sure to always provide `van.add` with the exact same type of attributes every time.
+
+**Component returns `HTMLElement`**
+```ts
+import van from "vanjs-core";
+
+// Returns a HTMLDivElement
+const Component1 = () => {
+  const { div, p } = van.tags;
+  return div(
+    p("Hello"),
+    p("World")
+  );
+};
+
+// Removes the parent div in the markup structure
+const component1Result = unwrap(Component1());
+// => { children: [p, p] }
+
+// we add 2 paragraphs to the root
+van.add(root, ...component1Result.children);
+```
+
+**Component returns `Array<HTMLElement>`**
+```ts
+import van from "vanjs-core";
+
+// Returns an Array<HTMLDivElement>
+const Component2 = () => {
+  const { div, p } = van.tags;
+  return [
+    div(
+      p("Hello"),
+      p("World")
+    )
+  ];
+};
+
+// Keeps the parent div in the markup structure
+const component2Result = unwrap(Component2());
+// => { children: [div] }
+
+// we add the entire structure to the root
+van.add(root, ...component2Result.children);
+```
 
 
 ### FileSystem Routing
