@@ -1,6 +1,4 @@
-## JSX Transformation
-
-JSX transformation is a way to streamline your workflow and has its own advantages, specifically for VanJS here you don't have to define the tags your app needs for every page and every component. The feature is enabled by default, with no compilation at runtime, so you don't need to do anything except to add Typescript support if you need to. Edit your `tsconfig.json` as follows:
+**JSX transformation** is a way to streamline your workflow and has its own advantages, specifically for VanJS here you don't have to define the tags your app needs for every page and every component. The feature is enabled by default, with no compilation at runtime, so you don't need to do anything except to add Typescript support if you need to. Edit your `tsconfig.json` as follows:
 
 ```json
 {
@@ -12,7 +10,7 @@ JSX transformation is a way to streamline your workflow and has its own advantag
 }
 ```
 
-### Basic Example
+## Basic Example
 ```tsx
 // App.tsx
 import van from 'vanjs-core';
@@ -32,7 +30,7 @@ van.add(root, <App /> as HTMLElement);
 ```
 
 
-### Fragment Example
+## Fragment Example
 ```tsx
 // App.tsx
 import van from 'vanjs-core';
@@ -52,7 +50,7 @@ van.add(root, <App /> as HTMLElement);
 ```
 
 
-### Style Examples
+## Style Examples
 
 ```ts
 // Style Examples
@@ -74,7 +72,7 @@ const StyleExample = () => {
 ```
 
 
-### Typed Component Example
+## Typed Component Example
 
 ```ts
 interface Props {
@@ -96,7 +94,7 @@ const App = () => {
 ```
 
 
-### Form example
+## Form example
 ```ts
 // Form.tsx
 import van from "vanjs-core";
@@ -145,7 +143,7 @@ van.add(root, <Form /> as HTMLElement);
 ```
 
 
-### Notes
+## Notes
 * in some cases, enforcing a certain typescript type via `as` might be in good order depending on who renders your component;
 * similar to other frameworks you can use `ref` as an instance of `van.state`, you can do whatever you need with `ref.val.current`;
 * similar to SolidJS and different from React, you can use `class` attribute instead of `className`, `for` attribute instead of `htmlFor`;
