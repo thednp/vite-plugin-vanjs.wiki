@@ -283,7 +283,7 @@ van.add(root, ...component2Result.children);
 
 ## FileSystem Routing
 
-Our latest addition to the pack is file-system routing. It can do everything explained above just by using the proper file structure.
+Our latest addition to the pack is file-system routing. It can do everything explained above just by using the proper file structure. Here's how it works: on development server start, it will scan a designated folder for page components and layouts and register your routes automatically; on any change in the structure of that folder, it will be re-scanned and your routes updated via hot module replacement.
 
 ### Directory Structure
 
