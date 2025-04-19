@@ -1,7 +1,7 @@
 The **vite-plugin-vanjs** plugin provides file system routing, configurable route load and/or preload, code splitting and lazy loading, all via the exported `@vanjs/router` module. This functionality is still under development, but it manages to work with both Server Side Rendering (SSR - when using an appropriate starter template), as well as Client Side Rendering (CSR/SPA - your classic VanJS app), as we'll see in the examples below.
 
 
-### Router
+## Router
 
 The `Router()` is an outlet that returns a `<main id="main" />` element which usually renders page contents, but also acts as a Suspense and ErrorBoundary for your application. It can work with props like any other `van.tags` instance, will also handle your file system routing and should work with JSX as well.
 
@@ -27,7 +27,7 @@ Notes:
 * you don't need to use a separate outlet component for [file system routing](#filesystem-routing).
 
 
-### Route
+## Route
 
 The `Route()` allows you to register new routes, checks if you have duplicates and is also used internally by the file system routing functionality.
 
@@ -54,7 +54,7 @@ Notes:
 * in this example we've showcased some static components, but there are other ways to register routes for your page components, as well as a certain level of opinionated implementations, so continue on this guide to learn more.
 
 
-### Page Component
+## Page Component
 
 Just like any other VanJS component, you can define page components in the `src/pages` folder, so let's create it and add your first page. Here's how a page component usually looks like, pay attention to the comments:
 
@@ -87,13 +87,13 @@ export const Page = () => {
   ];
 };
 ```
-Notes:
+**Notes**
 * **important**: the router [unwraps](#unwrap) page content to help simplify the document structure; that is why we wrapped all elements in an array (`[]`) closure so the router outlet won't unwrap; if we didn't do that, the `<div class="flex h-screen">` would be removed from the markup and only its children will be rendered; 
 * the page component must export **route** and **Page** when you need to set preloaders, otherwise you can export the component as *default*; this is to make sure the router renders what it expects, but also vite won't warn you about unusual exports during development, build or any other runtime;
 * vite might show a warning at build time, a warning that certain page doesn't have a `default` export, as we explained above, you can ignore that.
 
 
-### Lazy Loading
+## Lazy Loading
 
 The `lazy()` allows you to register lazy components and enables code splitting for a great boost to your app load performance. If your main JS bundle goes over the 20Kb mark, page load metrics usually go down, and this is the solution to go for.
 
@@ -142,7 +142,7 @@ van.add(document.getElementById("app"), App());
 ```
 
 
-### routerState
+## routerState
 
 The `routerState` is an object with a `van.state` instance for each of its main properties:
 * **pathname**: a state of the current path,
@@ -201,7 +201,7 @@ export function Page() {
 ```
 
 
-### navigate
+## navigate
 
 The `navigate()` allows you to change the router state programmatically. This is mostly used by client side scripting and has no effect during the server side rendering.
 
@@ -277,11 +277,11 @@ van.add(root, ...component2Result.children);
 ```
 
 
-### FileSystem Routing
+## FileSystem Routing
 
 Our latest addition to the pack is file-system routing. It can do everything explained above just by using the proper file structure.
 
-#### Directory Structure
+### Directory Structure
 
 By default, the plugin looks for routes in the `src/routes` folder. You can configure this in your `vite.config.ts`:
 
@@ -305,7 +305,7 @@ export default defineConfig({
 Note: when modifying the contents of the designated `routesDir` the vite dev server will restart and recount your route files, but sometimes it won't catch your changes, or it might fail to clear its cache, so your IDE console will show a list of duplicate files warnings; in these cases you need to manually restart your dev server.
 
 
-#### Route Patterns
+### Route Patterns
 
 1) **Basic Routes**
 ```
@@ -358,7 +358,7 @@ src/routes/
 ```
 
 
-#### Layout Components
+### Layout Components
 
 Each layout file should export a **Layout** component, for instance as in the examples above:
 
