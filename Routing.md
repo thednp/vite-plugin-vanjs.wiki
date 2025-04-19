@@ -306,8 +306,6 @@ export default defineConfig({
 * **routesDir**: the "src/pages" and "src/routes" are preferable since most starter templates and other frameworks alike use them, but more importantly our prerenderer is configured with these;
 * **extensions**: the option is intended to optimize heavily complex apps, for instance when you only use `.js` files in your `routesDir`, there is no point in checking other extensions.
 
-Note: when modifying the contents of the designated `routesDir` the vite dev server will restart and recount your route files, but sometimes it won't catch your changes, or it might fail to clear its cache, so your IDE console will show a list of duplicate files warnings; in these cases you need to manually restart your dev server.
-
 
 ### Route Patterns
 
