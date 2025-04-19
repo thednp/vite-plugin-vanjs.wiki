@@ -1,16 +1,14 @@
-## Isomorphism
-
 The **vite-plugin-vanjs** provides isomorphic capabilities, allowing your code to run in both server and client environments while automatically loading the appropriate modules.
 
 
-### Module Aliases
+## Module Aliases
 
 For convenience, you can use these special module aliases:
 - `@vanjs/van` - replaces `vanjs-core` imports
 - `@vanjs/vanX` - replaces `vanjs-ext` imports
 
 
-### Basic Example
+## Basic Example
 ```ts
 // my-component.ts
 import van from '@vanjs/van';
@@ -22,7 +20,7 @@ const MyComponent = () => {
 ```
 
 
-### Reactive Components
+## Reactive Components
 
 ```ts
 // my-list.ts
@@ -49,7 +47,7 @@ const MyList = () => {
 ```
 
 
-### Environment Detection
+## Environment Detection
 
 The `@vanjs/setup` module provides an *isServer* property to help with environment-specific code:
 
@@ -61,7 +59,7 @@ if (!isServer) {
 }
 ```
 
-### Notes
+## Notes
 * The plugin automatically replaces imports from `vanjs-core` with `@vanjs/van`;
 * Similarly, `vanjs-ext` imports are replaced with `@vanjs/vanX`;
 * Use *isServer* from `@vanjs/setup` to conditionally execute code based on environment;
