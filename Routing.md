@@ -232,7 +232,7 @@ The `unwrap()` utility is internally used to help in two main cases:
 
 Your page components may return various types of content structures, some return an `Array`, others return a HTMLElement. The `unwrap` utility makes sure to always provide `van.add` with the exact same type of attributes every time.
 
-**Component returns `HTMLElement`**
+**Example component returning `HTMLElement`**
 ```ts
 import van from "vanjs-core";
 
@@ -249,11 +249,13 @@ const Component1 = () => {
 const component1Result = unwrap(Component1());
 // => { children: [p, p] }
 
+const root = document.getElementById("main");
+
 // we add 2 paragraphs to the root
 van.add(root, ...component1Result.children);
 ```
 
-**Component returns `Array<HTMLElement>`**
+**Example component returning `Array<HTMLElement>`**
 ```ts
 import van from "vanjs-core";
 
@@ -271,6 +273,8 @@ const Component2 = () => {
 // Keeps the parent div in the markup structure
 const component2Result = unwrap(Component2());
 // => { children: [div] }
+
+const root = document.getElementById("main");
 
 // we add the entire structure to the root
 van.add(root, ...component2Result.children);
