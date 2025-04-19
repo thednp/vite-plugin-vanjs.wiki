@@ -1,7 +1,4 @@
-## Quick Start
-
-
-### Installation
+## Installation
 
 1) Install the plugin:
 
@@ -30,7 +27,7 @@ bun add vite-plugin-vanjs@latest
 ```
 
 
-### Configuration
+## Configuration
 
 Update your `vite.config.ts` file:
 ```ts
@@ -48,7 +45,7 @@ export default defineConfig({
 Additional parameters can be used to configure the [file system routing](/thednp/vite-plugin-vanjs/wiki/Routing#filesystem-routing).
 
 
-### Usage
+## Usage
 
 Let's create a basic SPA (Single Page Application):
 
@@ -88,7 +85,8 @@ const root = document.getElementById("app") as HTMLElement;
 van.add(root, App());
 ```
 
-For more usage examples check out:
+## Other Resources
+
 * [Tutorial](https://vanjs.org/tutorial) the official VanJS tutorial
 * [create-vanjs](https://www.npmjs.com/package/create-vanjs) a tool to kickstart your VanJS projects in seconds from various vite starter templates
 * [Routing](/thednp/vite-plugin-vanjs/wiki/Routing) to help you get started with routing
