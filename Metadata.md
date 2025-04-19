@@ -1,5 +1,3 @@
-## Metadata
-
 The **vite-plugin-vanjs** plugin provides metadata management via the exported `@vanjs/meta` module. This module works with both SSR and CSR, and is very easy to work with.
 
 Generally very easy to setup the system properly, we only need to make sure that we execute functions in a specific order:
@@ -8,7 +6,7 @@ Generally very easy to setup the system properly, we only need to make sure that
 * next, on other pages, we define tags that override both the existing and the default tags.
 
 
-### App Global Tags
+## App Global Tags
 
 Here's a quick example, first let's start again with the `src/app.ts`:
 ```ts
@@ -40,7 +38,7 @@ van.add(document.body, App());
 ```
 
 
-### Page Tags
+## Page Tags
 
 When using the [router](/thednp/vite-plugin-vanjs/wiki/Routing), tags defined in your pages can look like this:
 
@@ -64,7 +62,7 @@ export function Page() {
 ```
 
 
-### Notes
+## Notes
 - both `Style` and `Script` are intended to be used for static assets, usually fonts, analytics, etc;
 - the `Style` component doesn't have any unique attribute so we must use a unique ID to prevent duplicates;
 - when JSX is enabled, you can use the same workflow, no need to include these meta tags in your JSX markup;
