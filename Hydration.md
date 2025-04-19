@@ -1,13 +1,13 @@
 The **vite-plugin-vanjs** plugin enhances VanJS's hydration capabilities. As explained in [this discussion](https://github.com/vanjs-org/van/discussions/435), we needed to identify ways to improve the very basic hydration implementation in VanJS so that the first page load is not influenced by any major layout shift.
 
 
-### How Hydration Works
+## How Hydration Works
 
 VanJS usually doesn't re-render components or their elements as an effect of their reactivity, but the built in [hydrate](https://vanjs.org/ssr#hydration) in VanJS usually targets a single server-rendered HTMLElement and replaces it with a client side rendered one, which is in effect a re-render. You are expected to know before hand which elements have events or state attached and then you need to create a special function to be executed on load. For a complex application this isn't very practical, or a great DX, but can be workable hydrating the entire app at the cost of some layout shifts.
 
 To solve this issue, our plugin will break hydration in two distinct processes:
 
-#### Initial Hydration
+### Initial Hydration
 
 Let's look at how hydration works with a practical example. Consider this server-rendered HTML:
 
@@ -56,7 +56,7 @@ After hydration, the HTML becomes:
   - The state of metadata tags is also initialized in this phase. This is to make sure that subsequent updates don't produce duplicate tags or other inconsistencies.
 
 
-#### Subsequent Updates
+### Subsequent Updates
 After navigating to `/about` for instance, the HTML becomes:
 ```html
 <!-- Hydration Target is now fully refreshed -->
@@ -82,7 +82,7 @@ After navigating to `/about` for instance, the HTML becomes:
   - New meta tags from new pages override the existing ones effortlessly.
 
 
-#### Special Head Handling
+### Special Head Handling
 
 The hydration process includes special handling for `<head>` elements:
 
@@ -96,12 +96,12 @@ The hydration process includes special handling for `<head>` elements:
   - Maintains document metadata without disrupting styles
 
 
-#### Async Content
+### Async Content
 
 The hydration system supports Promise-based content. More details soon.
 
 
-### Technical Details
+## Technical Details
 
 The plugin creates proxies for both server and client environments to ensure consistent behavior:
 
@@ -144,7 +144,7 @@ Both `Button()` and `PureButton()` components produces the same markup:
 ```
 
 
-#### Key Implementation Details
+### Key Implementation Details
 * Proxies wrap both `mini-van-plate` (server) and `vanjs-core` (client) objects
 * The `data-hk` attribute is automatically added to elements with:
   - Event handlers (`onclick`, `onmouseenter`, etc.)
