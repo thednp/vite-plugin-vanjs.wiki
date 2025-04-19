@@ -49,7 +49,7 @@ Additional parameters can be used to configure the [file system routing](/thednp
 
 Let's create a basic SPA (Single Page Application):
 
-1) first let's start from a starter HTML template:
+1) first let's start from a starter HTML template located in `/root/index.html`:
 
 ```html
 <!DOCTYPE html>
