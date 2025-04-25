@@ -152,6 +152,7 @@ In some cases you may want to create components with parent-child relationship t
 A good example to showcase this specific implementation (pay attention to the comments):
 
 ```ts
+// src/components/MyComponent.ts
 import van from "vanjs-core";
 import { type ChildDom } from "vanjs-core";
 
