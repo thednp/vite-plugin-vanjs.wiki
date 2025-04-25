@@ -92,7 +92,7 @@ export const Page = () => {
 * the page component must export **route** and **Page** when you need to set preloaders, otherwise you can export the component as *default*; this is to make sure the router renders what it expects, but also vite won't warn you about unusual exports during development, build or any other runtime.
 
 
-### Layout Components
+## Layout Component
 
 Each layout file should export a **Layout** component, for instance as in the examples above:
 
