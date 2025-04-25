@@ -274,9 +274,9 @@ When the "replace" option is `true`, it will clear the browser navigation histor
 The `unwrap()` utility is internally used to help in two main cases:
 
 1. **Match the hydration root** to easily invoke a `root.replaceChildren(...newChildren)` (root is a `<main />` element returned by the `Router()`).
-2. **Match the `van.add` or `van.hydrate`** expected attributes.
+2. **Match the `van.add` or `van.hydrate`** expected arguments.
 
-Your page components may return various types of content structures, some return an `Array`, others return a HTMLElement. The `unwrap` utility makes sure to always provide `van.add` with the exact same type of attributes every time.
+Your page components may return various types of content structures, some return an `Array`, others return a single HTMLElement. The `unwrap` utility makes sure to always provide `van.add` with the exact same type of arguments every time.
 
 **Example component returning `HTMLElement`**
 ```ts
