@@ -147,15 +147,22 @@ van.add(root, <Form /> as HTMLElement);
 
 ## VanJS JSX Components
 
-In some cases you may want to create components with parent-child relationship that work in both classic VanJS components and JSX components. A good example is the [A() component](https://github.com/thednp/vite-plugin-vanjs/blob/master/router/a.mjs).
+In some cases you may want to create components with parent-child relationship that work in both classic VanJS components and JSX components. A good example is the [anchor component](https://github.com/thednp/vite-plugin-vanjs/blob/master/router/a.mjs).
 
 A good example to showcase this specific implementation (pay attention to the comments):
 
-```js
+```ts
 import van from "vanjs-core";
+import { type ChildDom } from "vanjs-core";
+
+// define types for your component
+type MyComponentProps = {
+  children: ChildDom[]
+  // ...others
+}
 
 export const MyComponent = (
-  { href, children, ...rest } = {}, // children here is for JSX usage
+  { children, ...rest } = {}, // children here is for JSX usage
   ...otherChildren                  // otherChildren here is for classic VanJS
 ) => {
 
