@@ -31,7 +31,7 @@ Let's look at how hydration works with a practical example. Consider this server
 After hydration, the HTML becomes:
 ```html
 <!-- Hydration Target is now ready for subsequent updates -->
-<div id="app" data-h>
+<div id="app" data-h> <!-- data-h attribute added -->
   <!-- DOM Tree 1: Static Content - remains unchanged -->
   <div class="content">
     <h1>Welcome</h1>
@@ -47,12 +47,12 @@ After hydration, the HTML becomes:
 </div>
 ```
 
-**Notes**:
+**Notes**
   - During the first page load, a server-rendered target is "hydrated" with event listeners and reactive bindings.
   - A hydration target is now a root element like `<div id="app" />` instead of a particular button or form.
   - Interactive elements are given a special `data-hk` attribute to signal their need for state, context or events.
   - The `data-h` attribute is used to track hydrated targets, after the initial hydration, all targets get this attribute.
-  - A diffing algorithm matches the client-side virtual DOM with server-rendered DOM. The server-rendered target is compared with the client-rendered counterpart to identify DOM trees that need to be updated. This is to make sure we capture not only small pieces of state or events, but also any relevant application context.
+  - A very simple diffing algorithm matches the client-side rendered DOM (which is in essence a virtual DOM) with server-rendered DOM. The server-rendered target is compared with the client-rendered counterpart to identify DOM trees that need to be updated. This is to make sure we capture not only small pieces of state or events, but also any relevant application context.
   - The state of metadata tags is also initialized in this phase. This is to make sure that subsequent updates don't produce duplicate tags or other inconsistencies.
 
 
