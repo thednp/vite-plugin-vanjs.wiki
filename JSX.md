@@ -163,8 +163,8 @@ type MyComponentProps = {
 }
 
 export const MyComponent = (
-  { children, ...rest } = {}, // children here is for JSX usage
-  ...otherChildren                  // otherChildren here is for classic VanJS
+  { children, ...rest }: MyComponentProps = {}, // children here is for JSX usage
+  ...otherChildren: ...ChildDom[]               // otherChildren here is for classic VanJS
 ) => {
 
   // for JSX it's important to make sure that values are not undefined
@@ -176,7 +176,42 @@ export const MyComponent = (
   return van.tags.div(props, (children || otherChildren));
 };
 ```
+**Usage with JSX**:
 
+```tsx
+// src/pages/Home.tsx
+import MyComponent from "../components/MyComponent";
+
+export const Page () => {
+  return (
+    <>
+      <h1>Hello VanJS!</h1>
+      <MyComponent>
+        This is a child node.
+      </MyComponent>
+    </>
+  );
+}
+```
+
+**Usage without JSX**:
+
+```tsx
+// src/pages/Home.ts
+import van from "vanjs-core";
+import MyComponent from "../components/MyComponent";
+
+export const Page () => {
+  const { h1 } = van.tags;
+
+  return [
+    h1("Hello VanJS!"),
+    MyComponent({},
+      "This is a child node."
+    )
+  ];
+}
+```
 
 
 ## Notes
