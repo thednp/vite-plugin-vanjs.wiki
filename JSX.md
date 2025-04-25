@@ -1,4 +1,4 @@
-**JSX transformation** is a way to streamline your workflow and has its own advantages, specifically for VanJS here you don't have to define the tags your app needs for every page and every component. The feature is enabled by default, with no compilation at runtime, so you don't need to do anything except to add Typescript support if you need to. Edit your `tsconfig.json` as follows:
+**JSX transformation** is a way to streamline your workflow and has its own advantages, specifically for VanJS here you don't have to define the tags your app needs for every page and every component. The feature is enabled by default, with minimal to no compilation at runtime, so you don't need to do anything except to add Typescript support if you need to. Edit your `tsconfig.json` as follows:
 
 ```json
 {
@@ -9,6 +9,8 @@
   }
 }
 ```
+**Note** the debug mode in VanJS is not compatible with JSX transformation.
+
 
 ## Basic Example
 ```tsx
@@ -141,6 +143,32 @@ const Form = () => {
 const root = document.getElementById("app") as HTMLElement;
 van.add(root, <Form /> as HTMLElement);
 ```
+
+
+## VanJS JSX Components
+
+In some cases you may want to create components with parent-child relationship that work in both classic VanJS components and JSX components. A good example is the [A() component](https://github.com/thednp/vite-plugin-vanjs/blob/master/router/a.mjs).
+
+A good example to showcase this specific implementation (pay attention to the comments):
+
+```js
+import van from "vanjs-core";
+
+export const MyComponent = (
+  { href, children, ...rest } = {}, // children here is for JSX usage
+  ...otherChildren                  // otherChildren here is for classic VanJS
+) => {
+
+  // for JSX it's important to make sure that values are not undefined
+  const props = Object.fromEntries(
+    Object.entries(rest || {}).filter(([_, val]) => val !== undefined),
+  );
+
+  // return any van.tags instance, VanJS will spread the children itself
+  return van.tags.div(props, (children || otherChildren));
+};
+```
+
 
 
 ## Notes
