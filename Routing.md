@@ -89,8 +89,54 @@ export const Page = () => {
 ```
 **Notes**
 * **important**: the router [unwraps](#unwrap) page content to help simplify the document structure; that is why we wrapped all elements in an array (`[]`) closure so the router outlet won't unwrap; if we didn't do that, the `<div class="flex h-screen">` would be removed from the markup and only its children will be rendered; 
-* the page component must export **route** and **Page** when you need to set preloaders, otherwise you can export the component as *default*; this is to make sure the router renders what it expects, but also vite won't warn you about unusual exports during development, build or any other runtime;
-* vite might show a warning at build time, a warning that certain page doesn't have a `default` export, as we explained above, you can ignore that.
+* the page component must export **route** and **Page** when you need to set preloaders, otherwise you can export the component as *default*; this is to make sure the router renders what it expects, but also vite won't warn you about unusual exports during development, build or any other runtime.
+
+
+### Layout Components
+
+Each layout file should export a **Layout** component, for instance as in the examples above:
+
+```ts
+// src/routes/admin.ts
+// applies to all routes in the src/routes/admin/ folder
+import van from "vanjs-core";
+
+export const Layout = ({ children }) => {
+  const { div, header, footer, nav } = van.tags;
+  return div(
+    header(
+      nav(
+        // navigation items
+      )
+    ),
+    div({ class: "content" },
+      children
+    )
+    footer("Copyright © YourBrand")
+  );
+};
+```
+
+When using file system routing, your layouts are created automatically at vite dev server start time, but you can also create routes manually to use the layout with your page components:
+
+```ts
+import { Route, lazy } from "@vanjs/router";
+import Layout from "./components/layout";
+
+Route({
+  path: "/",
+  component: lazy(() => {
+    return async () => {
+      const IndexModule = await import("./pages/index");
+      const { Page, route } = IndexModule;
+      return Promise.resolve({
+        route,
+        Page: () => Layout({ children: Page() })
+      })
+    }
+  })
+});
+```
 
 
 ## Lazy Loading
@@ -359,28 +405,3 @@ src/routes/
         └── [postId].ts   # /users/:userId/:postId
 ```
 
-
-### Layout Components
-
-Each layout file should export a **Layout** component, for instance as in the examples above:
-
-```ts
-// src/routes/admin.ts
-// applies to all routes in the src/routes/admin/ folder
-import van from "vanjs-core";
-
-export const Layout = ({ children }) => {
-  const { div, header, footer, nav } = van.tags;
-  return div(
-    header(
-      nav(
-        // navigation items
-      )
-    ),
-    div({ class: "content" },
-      children
-    )
-    footer("Copyright © YourBrand")
-  );
-};
-```
