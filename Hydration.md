@@ -53,6 +53,7 @@ After hydration, the HTML becomes:
   - Interactive elements are given a special `data-hk` attribute to signal their need for state, context or events.
   - The `data-h` attribute is used to track hydrated targets, after the initial hydration, all targets get this attribute.
   - A very simple diffing algorithm matches the client-side rendered DOM (which is in essence a virtual DOM) with server-rendered DOM. The server-rendered target is compared with the client-rendered counterpart to identify DOM trees that need to be updated. This is to make sure we capture not only small pieces of state or events, but also any relevant application context.
+  - The [diffing](https://github.com/thednp/vite-plugin-vanjs/blob/master/client/index.mjs#L40-L76) only applies to the initial hydration and implies checking for tagName, ID, class and children.length equality, then starts comparing children the same. There are cases when you need to [force hydration](#technical-details) to happen.
   - The state of metadata tags is also initialized in this phase. This is to make sure that subsequent updates don't produce duplicate tags or other inconsistencies.
 
 
@@ -103,8 +104,9 @@ The hydration system supports Promise-based content. More details soon.
 
 ## Technical Details
 
-The plugin creates proxies for both server and client environments to ensure consistent behavior:
+### Proxy Handlers
 
+The plugin creates proxies for both server and client environments to ensure consistent behavior:
 ```ts
 // Server-side component with event
 import van from '@vanjs/van'
@@ -117,7 +119,10 @@ function Button() {
   )
 }
 ```
+In this case, the `<button />` is eligible to signal for hydration and is covered by the proxy to receive the `data-hk` attribute.
 
+
+### Manual Handle 
 
 In the following case you are expected to add the `data-hk` attribute yourself:
 ```ts
@@ -137,13 +142,7 @@ function PureButton() {
 }
 ```
 
-Both `Button()` and `PureButton()` components produces the same markup:
-
-```html
-<button data-hk>Click me</button>
-```
-
-In [other cases](https://github.com/thednp/vite-plugin-vanjs/issues/2) where `van.derive` effects apply but no element is eligible to have the `data-hk` attribute, you need to manually add the attribute yourself.
+In [other cases](https://github.com/thednp/vite-plugin-vanjs/issues/2) where `van.derive` effects apply but no element is eligible to have the `data-hk` attribute, you need to manually add the attribute yourself. This is because we don't have any other way to know what a particular DOM tree is expected to behave.
 
 
 ### Key Implementation Details
