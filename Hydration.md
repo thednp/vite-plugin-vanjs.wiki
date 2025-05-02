@@ -48,7 +48,7 @@ After hydration, the HTML becomes:
 ```
 
 **Notes**
-  - During the first page load, a server-rendered target is "hydrated" with event listeners and reactive bindings.
+  - During the first page load, a server-rendered target is hydrated with event listeners and reactive bindings.
   - A hydration target is now a root element like `<div id="app" />` instead of a particular button or form.
   - Interactive elements are given a special `data-hk` attribute to signal their need for state, context or events.
   - The `data-h` attribute is used to track hydrated targets, after the initial hydration, all targets get this attribute.
@@ -142,6 +142,8 @@ Both `Button()` and `PureButton()` components produces the same markup:
 ```html
 <button data-hk>Click me</button>
 ```
+
+In [other cases](https://github.com/thednp/vite-plugin-vanjs/issues/2) where `van.derive` effects apply but no element is eligible to have the `data-hk` attribute, you need to manually add the attribute yourself.
 
 
 ### Key Implementation Details
