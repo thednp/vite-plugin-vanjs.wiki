@@ -3,7 +3,7 @@ The **vite-plugin-vanjs** plugin provides file system routing, configurable rout
 
 ## Router
 
-The `Router()` is an outlet that returns a `<main id="main" />` element which usually renders page contents, but also acts as a Suspense and ErrorBoundary for your application. It can work with props like any other `van.tags` instance, will also handle your file system routing and should work with JSX as well.
+The `Router()` is an outlet that returns a `<main id="main" />` element which usually renders page contents, but also acts as a Suspense and ErrorBoundary for your application. It can work with props like any other `van.tags` instance, will handle your file system routing and should work with JSX as well.
 
 Assuming you are using the basic setup described in the [quick start](/thednp/vite-plugin-vanjs/wiki/Quick-Start) guide, here's a basic example, let's create an `app.ts`:
 
@@ -89,7 +89,7 @@ export const Page = () => {
 ```
 **Notes**
 * **important**: the router [unwraps](#unwrap) page content to help simplify the document structure; that is why we wrapped all elements in an array (`[]`) closure so the router outlet won't unwrap; if we didn't do that, the `<div class="flex h-screen">` would be removed from the markup and only its children will be rendered; 
-* the page component must export **route** and **Page** when you need to set preloaders, otherwise you can export the component as *default*; this is to make sure the router renders what it expects, but also vite won't warn you about unusual exports during development, build or any other runtime.
+* the page component must export *route* and *Page* when you need to set preloaders, otherwise you can export the component as *default*; this is to make sure the router renders what it expects, but also vite won't warn you about unusual exports during development, build or any other runtime.
 
 
 ## Layout Component
@@ -121,20 +121,12 @@ When using file system routing, your routes are created automatically at vite de
 
 ```ts
 import { Route, lazy } from "@vanjs/router";
-import Layout from "./components/layout";
+import { Layout } from "./components/layout";
+import { Page } from "./pages/home";
 
 Route({
   path: "/",
-  component: lazy(() => {
-    return async () => {
-      const IndexModule = await import("./pages/index");
-      const { Page, route } = IndexModule;
-      return Promise.resolve({
-        route,
-        Page: () => Layout({ children: Page() })
-      })
-    }
-  })
+  component: () => Layout({ children: Page() }),
 });
 ```
 
@@ -175,9 +167,29 @@ import van from "vanjs-core";
 import { Router, Route, lazy } from "@vanjs/router";
 
 // define routes
+// * A simple route for the / (index) page
 Route({ path: '/', component: () => van.tags.div('Hello VanJS') });
+
+// * A lazy route for the /about page
 Route({ path: '/about', component: lazy(() => import('./pages/about'))});
+
+// * A lazy route for the /not-found page with custom layout
 Route({ path: '*', component: () => van.tags.div('404 - Page Not Found') });
+Route({
+  path: "*",
+  component: lazy(() => {
+    return async () => {
+      const IndexModule = await import("./pages/not-found");
+      const LayoutModule = await import("./components/layout");
+      const { Page, route } = IndexModule;
+      const { Layout } = LayoutModule;
+      return Promise.resolve({
+        route,
+        Page: () => Layout({ children: Page() })
+      })
+    }
+  })
+});
 
 function App() {
   return Router();
