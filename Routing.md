@@ -166,12 +166,11 @@ Now let's update the `src/app.ts` to register this as a lazy component.
 import van from "vanjs-core";
 import { Router, Route, lazy } from "@vanjs/router";
 
-// define routes
-// * A simple route for the / (index) page
-Route({ path: '/', component: () => van.tags.div('Hello VanJS') });
+// * A lazy route for the / (index) page
+Route({ path: '/', component: lazy(() => import('./pages/home')) });
 
 // * A lazy route for the /about page
-Route({ path: '/about', component: lazy(() => import('./pages/about'))});
+Route({ path: '/about', component: lazy(() => import('./pages/about')) });
 
 // * A lazy route for the /not-found page with custom layout
 Route({
