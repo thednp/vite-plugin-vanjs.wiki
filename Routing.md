@@ -174,7 +174,6 @@ Route({ path: '/', component: () => van.tags.div('Hello VanJS') });
 Route({ path: '/about', component: lazy(() => import('./pages/about'))});
 
 // * A lazy route for the /not-found page with custom layout
-Route({ path: '*', component: () => van.tags.div('404 - Page Not Found') });
 Route({
   path: "*",
   component: lazy(() => {
