@@ -117,7 +117,7 @@ export const Layout = ({ children }) => {
 };
 ```
 
-When using file system routing, your routes are created automatically at vite dev server start time, but you can also create them manually to use the layout with your page components:
+When using file [system routing](#filesystem-routing), your routes are created automatically at build or vite dev server start time, but you can also create them manually to use the layout with your page components:
 
 ```ts
 import { Route, lazy } from "@vanjs/router";
