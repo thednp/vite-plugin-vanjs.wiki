@@ -142,7 +142,7 @@ function PureButton() {
 }
 ```
 
-In [other cases](https://github.com/thednp/vite-plugin-vanjs/issues/2) where `van.derive` effects apply but no element is eligible to have the `data-hk` attribute, you need to manually add the attribute yourself. This is because we don't have any other way to know what a particular DOM tree is expected to behave.
+In [other cases](https://github.com/thednp/vite-plugin-vanjs/issues/2) where `van.derive` effects apply but no element is eligible to have the `data-hk` attribute, you need to manually add the attribute yourself. This is because we don't have any other way to know what a particular DOM tree contains and how is expected to behave.
 
 
 ### Key Implementation Details
