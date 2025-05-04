@@ -1,4 +1,5 @@
 The **vite-plugin-vanjs** plugin enhances VanJS's hydration capabilities. As explained in [this discussion](https://github.com/vanjs-org/van/discussions/435), we needed to identify ways to improve the very basic hydration implementation in VanJS so that the first page load is not influenced by any major layout shift.
+
 Hydration applies to Server Side Rendering (SSR) enabled apps and provides a way to attach event listeners, state bindings and context to your server-rendered pages and has no effect on SPA apps since there is no HTML markup to work with.
 
 
