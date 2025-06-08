@@ -206,7 +206,7 @@ van.add(root, <Form /> as HTMLElement);
 
 In some cases you may want to create components with parent-child relationship that work in both classic VanJS components and JSX components. A good example is the [anchor component](https://github.com/thednp/vite-plugin-vanjs/blob/master/router/a.mjs).
 
-A good example to showcase this specific implementation (pay attention to the comments):
+Let's showcase this specific implementation (pay attention to the comments):
 
 ```ts
 // src/components/MyComponent.ts
