@@ -39,10 +39,12 @@ import van from 'vanjs-core';
 
 const App = () => {
   const count = van.state(0);
-  return <>
-    <h3>Count Action</h3>
-    <button onClick={() => count.val++}>Count: {count}</button>
-  </>
+  return (
+    <>
+      <h3>Count Action</h3>
+      <button onClick={() => count.val++}>Count: {count}</button>
+    </>
+  );
 }
 
 const root = document.getElementById("app") as HTMLElement;
