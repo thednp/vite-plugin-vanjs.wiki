@@ -1,4 +1,4 @@
-**JSX transformation** is a way to streamline your workflow and has its own advantages, specifically for VanJS here you don't have to define the tags your app needs for every page and every component. The feature is enabled by default, with minimal to no compilation at runtime, so you don't need to do anything except to add Typescript support if you need to. Edit your `tsconfig.json` as follows:
+**JSX transformation** is a nice way to streamline your workflow and has its own advantages, specifically for VanJS here you don't have to define the tags your app needs for every page and every component. The feature is enabled by default, with minimal to no compilation at runtime, so you don't need to do anything except to add Typescript support if you need to. Edit your `tsconfig.json` as follows:
 
 ```json
 {
@@ -54,7 +54,7 @@ van.add(root, <App /> as HTMLElement);
 
 ## Style Examples
 
-```ts
+```tsx
 // Style Examples
 const StyleExample = () => {
   // Object style
@@ -76,7 +76,7 @@ const StyleExample = () => {
 
 ## Typed Component Example
 
-```ts
+```tsx
 interface Props {
   title: string;
   count?: number;
@@ -96,8 +96,63 @@ const App = () => {
 ```
 
 
+## SVG example
+```tsx
+import van from "vanjs-core";
+
+const App = () => {
+  return (
+    <>
+      <h1>SVG Example</h1>
+      <svg width={100} height={100} xmlns="http://www.w3.org/2000/svg">
+        <circle cx={50} cy={50} r={40} fill="blue" />
+      </svg>
+    </>
+  );
+};
+```
+
+
+## MathML example
+```tsx
+import van from "vanjs-core";
+
+const App = () => {
+  return (
+    <>
+      <h1>Quadratic Formula Example</h1>
+      <math display="block">
+        <mrow>
+          <mi>x</mi>
+          <mo>=</mo>
+          <mfrac>
+            <mrow>
+              <mo>−</mo>
+              <mi>b</mi>
+              <mo>±</mo>
+              <msqrt>
+                <msup><mi>b</mi><mn>2</mn></msup>
+                <mo>−</mo>
+                <mn>4</mn>
+                <mi>a</mi>
+                <mi>c</mi>
+              </msqrt>
+            </mrow>
+            <mrow>
+              <mn>2</mn>
+              <mi>a</mi>
+            </mrow>
+          </mfrac>
+        </mrow>
+      </math>
+    </>
+  );
+};
+```
+
+
 ## Form example
-```ts
+```tsx
 // Form.tsx
 import van from "vanjs-core";
 
