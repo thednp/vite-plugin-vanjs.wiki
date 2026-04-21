@@ -11,7 +11,7 @@ Generally very easy to setup the system properly, we only need to make sure that
 Here's a quick example, first let's start again with the `src/app.ts`:
 ```ts
 import van from 'vanjs-core'
-import { Title, Link, Meta, Style, Script } from "@vanjs/meta";
+import { Title, Meta } from "@vanjs/meta";
 
 function App() {
   const { div, h1, p } = van.tags;
@@ -21,11 +21,6 @@ function App() {
   Title("VanJS + Vite App");
   Meta({ name: "description", content: "Sample app description" });
   Meta({ property: "og:description", content: "Some open graph description for your app" });
-  Link({ href: 'path-to/your-style.css', rel: "stylesheet" });
-  Script({ src: 'path-to/your-script.js' });
-  Style({ id: "app-style" },
-    `p { margin-bottom: 1rem }`
-  );
 
   return div(
     h1('Hello VanJS!'),
