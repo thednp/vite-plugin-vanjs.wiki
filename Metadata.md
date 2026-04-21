@@ -55,6 +55,7 @@ export function Page() {
   );
 }
 ```
+> NOTE: Don't use Link for stylesheets, the plugin will not allow it. Let vite handle scripts and assets.
 
 
 ## Notes
