@@ -224,7 +224,7 @@ export const route = {
 
 export const Page = () => {
   const { div } = van.tags;
-  const params = routerState.params.val;
+  const params = routerState.params;
   return div(`Blog post ${params.id}`);
 };
 ```
@@ -259,7 +259,7 @@ export function Page() {
 
 ## navigate
 
-The `navigate()` allows you to change the router state programmatically. This is mostly used by client side scripting and has no effect during the server side rendering.
+The `navigate()` allows you to change the router state programatically. This is mostly used by client side scripting and has no effect during the server side rendering.
 
 **Example**
 ```ts
