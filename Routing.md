@@ -310,8 +310,8 @@ export const Page = () => {
   const { div, h1, p } = van.tags;
   const data = useRouteData<Post>()!;
   return div(
-    h1(data.title)
-    p(data.content)
+    h1(data.title),
+    p(data.content),
   );
 };
 ```
