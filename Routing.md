@@ -24,7 +24,8 @@ This won't do anything yet, your app will only show that no route was found. We 
 
 Notes:
 * the `data-h` and `data-root` are reserved attributes for `Router` and are internally used for hydration and other functionality;
-* you don't need to use a separate outlet component for [file system routing](#filesystem-routing).
+* you don't need to use a separate outlet component for [file system routing](#filesystem-routing);
+* the Router initializes head metadata before matching routes or executing lifecycle methods, ensuring proper tag management from the start.
 
 
 ## Route
@@ -167,7 +168,7 @@ import van from "vanjs-core";
 import { Router, Route, lazy } from "@vanjs/router";
 
 // * A lazy route for the / (index) page
-Route({ path: '/', component: lazy(() => import('./pages/home')) });
+Route({ path: '/', component: lazy(() => import('./pages/index')) });
 
 // * A lazy route for the /about page
 Route({ path: '/about', component: lazy(() => import('./pages/about')) });
@@ -177,7 +178,7 @@ Route({
   path: "*",
   component: lazy(() => {
     return async () => {
-      const IndexModule = await import("./pages/not-found");
+      const IndexModule = await import("./pages/index");
       const LayoutModule = await import("./components/layout");
       const { Page, route } = IndexModule;
       const { Layout } = LayoutModule;
@@ -259,7 +260,7 @@ export function Page() {
 
 ## navigate
 
-The `navigate()` allows you to change the router state programatically. This is mostly used by client side scripting and has no effect during the server side rendering.
+The `navigate()` allows you to change the router state programmatically. This is mostly used by client side scripting and has no effect during the server side rendering.
 
 **Example**
 ```ts
@@ -277,6 +278,47 @@ export function Page() {
 }
 ```
 When the "replace" option is `true`, it will clear the browser navigation history and is `false` by default.
+
+
+## Data
+The `@vanjs/router` provides a thin data layer via the [Page Component](#page-component) `route` property. On the other hand [Layout Component](#layout-component) only executes its `route.preload` and `route.load` but the router expects no data from it. Let's look at an example:
+
+```ts
+// src/routes/blog/[id].ts
+import van from "vanjs-core";
+import { useRouteData, dataCache } from "@vanjs/router";
+
+export const route = {
+  preload: async (params) => {
+    // Tip: usually this should check for authentication
+    console.log("Preload params:", params.id)
+  },
+  load: async (params) => {
+    // Optional: clear the cache and load new data
+    // dataCache.delete(routerState.pathname)
+    return await fetch(`/api/posts/${params.id}`)
+      .then(res => res.json());
+  }
+};
+
+type Post = {
+  title: string;
+  content: string;
+}
+
+export const Page = () => {
+  const { div, h1, p } = van.tags;
+  const data = useRouteData<Post>()!;
+  return div(
+    h1(data.title)
+    p(data.content)
+  );
+};
+```
+The `load` **must** return a value in order for the router to pick the data and cache it.
+
+In SSR mode this value is cached on the server and provided to the client for hydration to eliminate the "double-data problem".
+See [create-vanjs](https://github.com/thednp/create-vanjs/) SSR examples.
 
 
 ## unwrap
