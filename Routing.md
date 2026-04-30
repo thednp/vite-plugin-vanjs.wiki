@@ -311,7 +311,7 @@ export const Page = () => {
   const data = useRouteData<Post>()!;
   return div(
     h1(data.title),
-    p(data.content),
+    p(data.content)
   );
 };
 ```
@@ -397,12 +397,16 @@ export default defineConfig({
     vanjs({
       routesDir: "src/routes",                    // (default)
       extensions: ['.tsx', '.jsx', '.ts', '.js'], // (default)
+      excludeRoutes: [],                          // (default)
+      excludeRoutesProd: [],                      // (default)
     })
   ],
 });
 ```
 * **routesDir**: the "src/pages" and "src/routes" are preferable since most starter templates and other frameworks alike use them, but more importantly our prerenderer is configured with these;
-* **extensions**: the option is intended to optimize heavily complex apps, for instance when you only use `.js` files in your `routesDir`, there is no point in checking other extensions.
+* **extensions**: the option is intended to optimize heavily complex apps, for instance when you only use `.js` files in your `routesDir`, there is no point in checking other extensions;
+* **excludeRoutes**: routes to be excluded in all environments
+* **excludeRoutesProd**: routes to be excluded in "production" only (`process.env.NODE_ENV`);
 
 
 ### Route Patterns
