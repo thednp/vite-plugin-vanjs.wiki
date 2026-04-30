@@ -2,7 +2,7 @@ The **vite-plugin-vanjs** plugin provides metadata management via the exported `
 
 Generally very easy to setup the system properly, we only need to make sure that we execute functions in a specific order:
 
-* first we define a set of default tags to be used by both client and server (if using an SSR setup) on all pages that don't come with any metadata tags;
+* first we define a set of default tags for all pages that don't come with any metadata tags;
 * next, on other pages, we define tags that override both the existing and the default tags.
 
 
@@ -11,7 +11,7 @@ Generally very easy to setup the system properly, we only need to make sure that
 Here's a quick example, first let's start again with the `src/app.ts`:
 ```ts
 import van from 'vanjs-core'
-import { Title, Meta } from "@vanjs/meta";
+import { Title, Link, Meta, Style, Script } from "@vanjs/meta";
 
 function App() {
   const { div, h1, p } = van.tags;
@@ -21,6 +21,7 @@ function App() {
   Title("VanJS + Vite App");
   Meta({ name: "description", content: "Sample app description" });
   Meta({ property: "og:description", content: "Some open graph description for your app" });
+  Link({ href: 'path-to/your-font.woff', rel: "preload", as: "font", type: "font/woff" });
 
   return div(
     h1('Hello VanJS!'),
@@ -32,6 +33,9 @@ function App() {
 van.add(document.body, App());
 ```
 
+**IMPORTANT**
+* don't use `Link()` for stylesheets, import `.css` files in your pages/components directly, let vite handle those for you dynamically. The `Link()` is supposed to be used for preloading assets (`.css`, `.js`, `.woff` or various images).
+* don't use `Script()` for `.js` files, just like for `.css` files. The `Script()` is meant to add `<script type="application/ld+json">` tags to your pages for SEO optimization.
 
 ## Page Tags
 
@@ -55,12 +59,10 @@ export function Page() {
   );
 }
 ```
-> NOTE: Don't use Link for stylesheets, the plugin will not allow it. Let vite handle scripts and assets.
 
 
 ## Notes
 - both `Style` and `Script` are intended to be used for static assets, usually fonts, analytics, etc;
-- the `Style` component doesn't have any unique attribute so we must use a unique ID to prevent duplicates;
 - when JSX is enabled, you can use the same workflow, no need to include these meta tags in your JSX markup;
 - when the user lands on a page without any meta tags, the app global tags will be used;
 - all provided metadata components don't return any markup, their function is to register new tags or update existing ones.
