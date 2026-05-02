@@ -215,10 +215,12 @@ import van from "vanjs-core";
 import { routerState } from "@vanjs/router";
 
 export const route = {
-  preload: async (params) => {
+  preload: async () => {
+    const params = routerState.params;
     console.log("Preload params:", params.id)
   },
-  load: async (params) => {
+  load: async () => {
+    const params = routerState.params;
     console.log("Load params:", params.id)
   }
 };
@@ -286,14 +288,18 @@ The `@vanjs/router` provides a thin data layer via the [Page Component](#page-co
 ```ts
 // src/routes/blog/[id].ts
 import van from "vanjs-core";
-import { useRouteData, dataCache } from "@vanjs/router";
+import { useRouteData, routerState, dataCache } from "@vanjs/router";
 
 export const route = {
-  preload: async (params) => {
+  preload: async () => {
+    // Get routerState first
+    const params = routerState.params;
     // Tip: usually this should check for authentication
     console.log("Preload params:", params.id)
   },
-  load: async (params) => {
+  load: async () => {
+    // Get routerState first
+    const params = routerState.params;
     // Optional: clear the cache and load new data
     // dataCache.delete(routerState.pathname)
     return await fetch(`/api/posts/${params.id}`)
