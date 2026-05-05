@@ -64,14 +64,14 @@ Just like any other VanJS component, you can define page components in the `src/
 import van from "vanjs-core";
 
 export const route = {
-  preload: async () => {
+  preload: async (params: Record<string, string>) => {
     // in most cases you may want to enforce user access control
-    console.log('Home preload triggered');
+    console.log('Home preload triggered', params);
   },
-  load: async () => {
+  load: async (params: Record<string, string>) => {
     // Load data if needed
     // you might want to cache this data
-    console.log('Home load triggered');
+    console.log('Home load triggered', params);
   }
 }
 
@@ -143,11 +143,11 @@ In the `src/pages` folder we create a new file `src/about.ts` that we can regist
 import van from "vanjs-core";
 
 export const route = {
-  preload: async () => {
-    console.log('About preload triggered');
+  preload: async (params: Record<string, string>) => {
+    console.log('About preload triggered', params);
   },
-  load: async () => {
-    console.log('About load triggered');
+  load: async (params: Record<string, string>) => {
+    console.log('About load triggered', params);
   }
 }
 
@@ -212,15 +212,12 @@ Access parameters in your page components and its preloaders:
 ```ts
 // src/routes/blog/[id].ts
 import van from "vanjs-core";
-import { routerState } from "@vanjs/router";
 
 export const route = {
-  preload: async () => {
-    const params = routerState.params;
+  preload: async (params: Record<string, string>) => {
     console.log("Preload params:", params.id)
   },
-  load: async () => {
-    const params = routerState.params;
+  load: async (params: Record<string, string>) => {
     console.log("Load params:", params.id)
   }
 };
@@ -291,15 +288,11 @@ import van from "vanjs-core";
 import { useRouteData, routerState, dataCache } from "@vanjs/router";
 
 export const route = {
-  preload: async () => {
-    // Get routerState first
-    const params = routerState.params;
+  preload: async (params: Record<string, string>) => {
     // Tip: usually this should check for authentication
     console.log("Preload params:", params.id)
   },
-  load: async () => {
-    // Get routerState first
-    const params = routerState.params;
+  load: async (params: Record<string, string>) => {
     // Optional: clear the cache and load new data
     // dataCache.delete(routerState.pathname)
     return await fetch(`/api/posts/${params.id}`)
