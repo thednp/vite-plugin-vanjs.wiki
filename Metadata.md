@@ -51,7 +51,7 @@ export function Page() {
   // override default metadata for this page
   Title("About Us | VanJS + Vite App");
   Meta({ name: "description", content: "Learn more about VanJS" });
-  Meta({ property: "og:description", content: "About VanJS and its contributors" });
+  Meta({ id: "og-description", property: "og:description", content: "About VanJS and its contributors" });
 
   return div(
     h1("About Us"),
@@ -60,6 +60,31 @@ export function Page() {
 }
 ```
 
+## Remove Tags
+In some situations, you want to remove a certain tag to keep consistency of your SEO tags. Considering the above example as an important page, another page may not need `<meta id="og-description">`.
+
+Here's how to do that:
+
+```ts
+// pages/not-found.ts
+import van from 'vanjs-core'
+import { Title, Meta, removeMeta } from '@vanjs/meta'
+
+export function Page() {
+  const { div, h1, p } = van.tags;
+  // override default metadata for this page
+  Title("Page not found | VanJS + Vite App");
+  Meta({ name: "description", content: "Learn more about VanJS" });
+  removeMeta(van.tags.meta({ id: "og-description" }));
+  // or removeMeta("META.og-description");
+
+  return div(
+    h1("About Us"),
+    p("The story started...")
+  );
+}
+```
+> The `removeMeta()` utility is **client only** and expects a compatible tag object (which is an HTMLElement in the client). That is why we must invoke `van.tags.meta()`. This only works if the tag was previously set with an `id` attribute.
 
 ## Notes
 - both `Style` and `Script` are intended to be used for static assets, usually fonts, analytics, etc;
