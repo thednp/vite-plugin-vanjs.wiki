@@ -88,6 +88,12 @@ export const Page = () => {
   ];
 };
 ```
+
+**route**
+The exported `route` object allows you to register two preloaders: `preload` and `load`; these functions run before rendering the `Page()` component in both server and client.
+* `preload` - is supposed to be used for authentication, access controls;
+* `load` - is supposed to be used to load data for the `Page()` component to consume, more on that in the [Data](#data) section.
+
 **Notes**
 * **important**: the router [unwraps](#unwrap) page content to help simplify the document structure; that is why we wrapped all elements in an array (`[]`) closure so the router outlet won't unwrap; if we didn't do that, the `<div class="flex h-screen">` would be removed from the markup and only its children will be rendered; 
 * the page component must export *route* and *Page* when you need to set preloaders, otherwise you can export the component as *default*; this is to make sure the router renders what it expects, but also vite won't warn you about unusual exports during development, build or any other runtime.
@@ -205,6 +211,7 @@ The `routerState` is an object with a `van.state` instance for each of its main 
 * **pathname**: a state of the current path,
 * **searchParams**: a state which consists of an `URLSearchParams` instance,
 * **params**: a state with parameters of the current page.
+* **loading**: a loading state boolean to indicate whether the router is executing the route preloaders. It's also used internally to protect the data fetching lifecycle from repeated `pathname` and / or `searchParams` changes and have the hydration follow naturally and patiently untill the data is available.
 
 This state is internally used by the router outlet, the route preloaders and other utilities like [navigate](#navigate) and soon to come "redirect".
 
@@ -314,7 +321,7 @@ export const Page = () => {
   );
 };
 ```
-The `load` **must** return a value in order for the router to pick the data and cache it.
+The `load` **must** return a value in order for the router to pick the data, cache it and provide it to be consumed by `useRouteDate()`.
 
 In SSR mode this value is cached on the server and provided to the client for hydration to eliminate the "double-data problem".
 See [create-vanjs](https://github.com/thednp/create-vanjs/) SSR examples.
@@ -378,9 +385,35 @@ van.add(root, ...component2Result.children);
 ```
 
 
+## Helper Functions
+
+### isCurrentPage
+
+The `isCurrentPage()` helper checks if the current route exactly matches the provided page name, including pathname and search parameters.
+
+```ts
+import { isCurrentPage } from '@vanjs/router'
+
+// Returns true only if pathname AND search params match exactly
+const isActive = isCurrentPage('/blog/post-1?page=2')
+```
+
+### isCurrentLocation
+
+The `isCurrentLocation()` helper checks if the current route is related to the provided page name. It returns true if the current pathname includes the page name or if the page name includes the current search parameters.
+
+```ts
+import { isCurrentLocation } from '@vanjs/router'
+
+// Returns true if pathname includes the page name OR page name includes current search params
+const isRelated = isCurrentLocation('/blog') // matches /blog, /blog/post-1, etc.
+```
+
 ## FileSystem Routing
 
 Our latest addition to the pack is file-system routing. It can do everything explained above just by using the proper file structure. Here's how it works: on development server start, it will scan a designated folder for page components and layouts and register your routes automatically; on any change in the structure of that folder, it will be re-scanned and your routes updated via hot module replacement.
+
+**Note**: The plugin also exports `FileSystemRouter` alongside `Router` for advanced use cases.
 
 ### Directory Structure
 
