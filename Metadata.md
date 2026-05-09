@@ -71,18 +71,18 @@ Here's how to do that:
 import { Title, Meta, removeMeta } from '@vanjs/meta'
 
 export function Page() {
- const { div, h1, p } = van.tags;
- // override default metadata for this page
- Title("Page not found | VanJS + Vite App");
- Meta({ name: "description", content: "Learn more about VanJS" });
- // Remove by passing the exact same tag object that was added
- removeMeta(van.tags.meta({ id: "og-description" }));
- // or removeMeta("META.og-description");
+  const { div, h1, p } = van.tags;
+  // override default metadata for this page
+  Title("Page not found | VanJS + Vite App");
+  Meta({ name: "description", content: "Learn more about VanJS" });
+  // Remove by passing the exact same tag object that was added
+  removeMeta(van.tags.meta({ id: "og-description" }));
+  // or removeMeta("META.og-description");
 
- return div(
- h1("About Us"),
- p("The story started...")
- );
+  return div(
+    h1("About Us"),
+    p("The story started...")
+  );
 }
 ```
 
