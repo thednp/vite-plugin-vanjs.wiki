@@ -89,19 +89,20 @@ After navigating to `/about` for instance, the HTML becomes:
 
 The hydration process includes special handling for `<head>` elements:
 
-1. **Style/Link Tags**
-  - Preserves existing styles to prevent FOUC (Flash of Unstyled Content)
-  - Manages stylesheets loading with proper fallbacks
-  - Handles both `<style>` and `<link>` elements distinctly
+1. **First Hydration**
+   - Preserves existing head content to prevent FOUC (Flash of Unstyled Content)
+   - Marks the head as hydrated with the `data-h` attribute
+   - Subsequent hydrations will update tags based on key matching
 
-2. **Meta Tags**
-  - Non-style/link tags are processed separately
-  - Maintains document metadata without disrupting styles
+2. **Subsequent Hydrations**
+   - All tags are processed uniformly using key-based matching
+   - Matching tags are replaced, new tags are appended
+   - Styles and scripts should be imported via page/component imports (e.g., `import "./path-to.css"`) rather than managed through head tags
 
 
 ### Async Content
 
-The hydration system supports Promise-based content. More details soon.
+The `vite-plugin-vanjs` allows VanJS to be **async-first**, which means the hydration system supports loading route data, then hydrating the page with the provided data.
 
 
 ## Technical Details
